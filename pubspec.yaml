@@ -58,14 +58,13 @@ dev_dependencies:
 flutter_launcher_icons:
   android: "ic_launcher"
   ios: true
-  image_path: "assets/icon/green-circular-icon-featuring-prominent-white-dollar-sign-center-background-solid-color-symbolizing-financial-themes-399306532.jpg.jpeg"
+  image_path: "assets/icon/Media.jpg"
   min_sdk_android: 21
 
 flutter_icons:
   android: true
   ios: true
-  image_path: 'assets/icon/green-circular-icon-featuring-prominent-white-dollar-sign-center-background-solid-color-symbolizing-financial-themes-399306532.jpg.jpeg'  
-
+  image_path: 'assets/icon/Media.jpg'
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
 
@@ -81,6 +80,7 @@ flutter:
   assets:
   
     - assets/images/LS20260303164609.png
+    - assets/icon/Media.jpg
   #  - images/a_dot_burr.jpeg
   #   - images/a_dot_ham.jpeg
 

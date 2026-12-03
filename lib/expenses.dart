@@ -122,7 +122,7 @@ class _ExpensesState extends State<Expenses> {
     return ValueListenableBuilder(
       valueListenable: expenseBox.listenable(),
       builder: (context, Box<Expense> box, _) {
-        final expenses = box.values.toList();
+        final expenses = box.values.toList().reversed.toList();
 
         Widget mainContent;
 
@@ -154,7 +154,7 @@ class _ExpensesState extends State<Expenses> {
               style: TextStyle(
                 fontSize: 36,
                 fontWeight: FontWeight.bold,
-                color: Color.fromARGB(255, 100, 158, 29),
+                color: kManagerGreen,
                 decoration: TextDecoration.underline,
               ),
             ),
@@ -169,7 +169,7 @@ class _ExpensesState extends State<Expenses> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: const Color.fromARGB(255, 100, 158, 29),
+        backgroundColor: kManagerGreen,
         title: const Text(
           'EXPENSES MANAGEMENT',
           style: TextStyle(
@@ -187,9 +187,11 @@ class _ExpensesState extends State<Expenses> {
         ],
       ),
       bottomNavigationBar: BottomNavigationBar(
-        backgroundColor: const Color.fromARGB(255, 100, 158, 29),
-        fixedColor: Colors.white,
-        unselectedItemColor: const Color.fromARGB(124, 11, 54, 6),
+        backgroundColor: kManagerGreen,
+        type: BottomNavigationBarType.fixed,
+        selectedItemColor: Colors.white,
+        unselectedItemColor: Colors.white70,
+        selectedLabelStyle: const TextStyle(fontWeight: FontWeight.bold),
         currentIndex: indexValue,
         onTap: (index) {
           setState(() {

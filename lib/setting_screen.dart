@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:third_projects/details_screen.dart';
 import 'package:third_projects/setting_inside/about.dart';
 import 'package:third_projects/setting_inside/help.dart';
 
@@ -21,18 +22,18 @@ class SettingScreen extends StatelessWidget {
               },
               style: OutlinedButton.styleFrom(
                 minimumSize: const Size(350, 40),
-                backgroundColor: const Color.fromARGB(255, 100, 158, 29),
+                backgroundColor: kManagerGreen,
                 side: const BorderSide(color: Colors.transparent),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(40),
                 ),
               ),
-              child: Row(
+              child: const Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(Icons.help_outline),
+                  Icon(Icons.help_outline, color: Colors.white),
                   SizedBox(width: 5),
-                  const Text(
+                  Text(
                     'Help',
                     textAlign: TextAlign.center,
                     style: TextStyle(
@@ -44,7 +45,7 @@ class SettingScreen extends StatelessWidget {
                 ],
               ),
             ),
-            const SizedBox(height: 5),
+            const SizedBox(height: 10),
             OutlinedButton(
               onPressed: () {
                 Navigator.of(
@@ -53,18 +54,18 @@ class SettingScreen extends StatelessWidget {
               },
               style: OutlinedButton.styleFrom(
                 minimumSize: const Size(350, 40),
-                backgroundColor: const Color.fromARGB(255, 100, 158, 29),
+                backgroundColor: kManagerGreen,
                 side: const BorderSide(color: Colors.transparent),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(40),
                 ),
               ),
-              child: Row(
+              child: const Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(Icons.info_outline),
+                  Icon(Icons.info_outline, color: Colors.white),
                   SizedBox(width: 5),
-                  const Text(
+                  Text(
                     'About',
                     textAlign: TextAlign.center,
                     style: TextStyle(

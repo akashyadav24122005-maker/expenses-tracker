@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:third_projects/details_screen.dart';
 
 class HelpScreen extends StatelessWidget {
   const HelpScreen({super.key});
@@ -7,7 +8,7 @@ class HelpScreen extends StatelessWidget {
     final textColor = Theme.of(context).colorScheme.onSurface;
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: const Color.fromARGB(255, 100, 158, 29),
+        backgroundColor: kManagerGreen,
         title: const Text(
           'Help',
           style: TextStyle(

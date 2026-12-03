@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:third_projects/details_screen.dart';
 
 class AboutScreen extends StatelessWidget {
   const AboutScreen({super.key});
@@ -7,7 +8,7 @@ class AboutScreen extends StatelessWidget {
     final textColor = Theme.of(context).colorScheme.onSurface;
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: const Color.fromARGB(255, 100, 158, 29),
+        backgroundColor: kManagerGreen,
         title: const Text(
           'About',
           style: TextStyle(
