@@ -22,7 +22,7 @@ class SettingScreen extends StatelessWidget {
               },
               style: OutlinedButton.styleFrom(
                 minimumSize: const Size(350, 40),
-                backgroundColor: kManagerGreen,
+                backgroundColor: Colors.white,
                 side: const BorderSide(color: Colors.transparent),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(40),
@@ -31,7 +31,7 @@ class SettingScreen extends StatelessWidget {
               child: const Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(Icons.help_outline, color: Colors.white),
+                  Icon(Icons.help_outline, color: kManagerGreen),
                   SizedBox(width: 5),
                   Text(
                     'Help',
@@ -39,7 +39,7 @@ class SettingScreen extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 26,
                       fontWeight: FontWeight.bold,
-                      color: Colors.white,
+                      color: kManagerGreen,
                     ),
                   ),
                 ],
@@ -54,7 +54,7 @@ class SettingScreen extends StatelessWidget {
               },
               style: OutlinedButton.styleFrom(
                 minimumSize: const Size(350, 40),
-                backgroundColor: kManagerGreen,
+                backgroundColor: Colors.white,
                 side: const BorderSide(color: Colors.transparent),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(40),
@@ -63,7 +63,7 @@ class SettingScreen extends StatelessWidget {
               child: const Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(Icons.info_outline, color: Colors.white),
+                  Icon(Icons.info_outline, color: kManagerGreen),
                   SizedBox(width: 5),
                   Text(
                     'About',
@@ -71,7 +71,7 @@ class SettingScreen extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 26,
                       fontWeight: FontWeight.bold,
-                      color: Colors.white,
+                      color: kManagerGreen,
                     ),
                   ),
                 ],
