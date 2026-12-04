@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:third_projects/models/expense.dart';
-import 'package:third_projects/details_screen.dart';
+import 'package:third_projects/pages/manager_page/details_screen.dart';
 
 class ExpensesItem extends StatelessWidget {
   const ExpensesItem(this.expense, {super.key});

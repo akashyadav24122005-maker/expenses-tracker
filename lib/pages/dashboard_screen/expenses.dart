@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:third_projects/setting_screen.dart';
+import 'package:third_projects/pages/setting_page/setting_screen.dart';
 import 'package:third_projects/widget/expenses_list.dart';
 import 'package:third_projects/models/expense.dart';
 import 'package:third_projects/widget/new_expense.dart';
 import 'package:hive_flutter/hive_flutter.dart';
-import 'package:third_projects/details_screen.dart';
+import 'package:third_projects/pages/manager_page/details_screen.dart';
 
 class Expenses extends StatefulWidget {
   const Expenses({super.key});

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
-import 'package:third_projects/expenses.dart';
+import 'package:third_projects/pages/dashboard_screen/expenses.dart';
 import 'package:third_projects/models/expense.dart';
 
 var kColorScheme = ColorScheme.fromSeed(

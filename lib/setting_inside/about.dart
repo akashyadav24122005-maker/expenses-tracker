@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:third_projects/details_screen.dart';
+import 'package:third_projects/pages/manager_page/details_screen.dart';
 
 class AboutScreen extends StatelessWidget {
   const AboutScreen({super.key});
