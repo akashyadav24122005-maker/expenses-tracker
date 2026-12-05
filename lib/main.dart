@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:third_projects/pages/dashboard_screen/expenses.dart';
 import 'package:third_projects/models/expense.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:third_projects/firebase_options.dart';
 
 var kColorScheme = ColorScheme.fromSeed(
   seedColor: const Color.fromARGB(245, 176, 236, 206),
@@ -14,6 +16,7 @@ var kDarkColorScheme = ColorScheme.fromSeed(
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   await Hive.initFlutter();
 
   Hive.registerAdapter(CategoryAdapter());
