@@ -3,92 +3,51 @@ import 'package:third_projects/pages/setting_page/setting_screen.dart';
 import 'package:third_projects/widget/expenses_list.dart';
 import 'package:third_projects/models/expense.dart';
 import 'package:third_projects/widget/new_expense.dart';
-import 'package:hive_flutter/hive_flutter.dart';
+import 'package:third_projects/data/expense_repository.dart';
 import 'package:third_projects/pages/manager_page/details_screen.dart';
 
 class Expenses extends StatefulWidget {
-  const Expenses({super.key});
+  const Expenses({super.key, required this.repository});
+
+  /// Storage of the signed-in user. It is the only way this screen reaches data.
+  final ExpenseRepository repository;
 
   @override
   State<Expenses> createState() => _ExpensesState();
 }
 
 class _ExpensesState extends State<Expenses> {
-  late Box<Expense> expenseBox;
-
   int indexValue = 0;
 
-  @override
-  void initState() {
-    super.initState();
-    expenseBox = Hive.box<Expense>('expensesBox');
-  }
+  ExpenseRepository get _repo => widget.repository;
 
-  double get totalAmount {
-    double total = 0;
-    for (final expense in expenseBox.values) {
-      total += expense.amount;
-    }
-    return total;
-  }
+  double get totalAmount => _repo.total();
 
-  double get foodAmount {
-    double total = 0;
-    for (final expense in expenseBox.values) {
-      if (expense.category == Category.food) {
-        total += expense.amount;
-      }
-    }
-    return total;
-  }
+  double get foodAmount => _repo.total(Category.food);
 
-  double get workAmount {
-    double total = 0;
-    for (final expense in expenseBox.values) {
-      if (expense.category == Category.work) {
-        total += expense.amount;
-      }
-    }
-    return total;
-  }
+  double get workAmount => _repo.total(Category.work);
 
-  double get travelAmount {
-    double total = 0;
-    for (final expense in expenseBox.values) {
-      if (expense.category == Category.travel) {
-        total += expense.amount;
-      }
-    }
-    return total;
-  }
+  double get travelAmount => _repo.total(Category.travel);
 
-  double get otherAmount {
-    double total = 0;
-    for (final expense in expenseBox.values) {
-      if (expense.category == Category.other) {
-        total += expense.amount;
-      }
-    }
-    return total;
-  }
+  double get otherAmount => _repo.total(Category.other);
 
   void _openAddExpenseOverlay() {
-    showModalBottomSheet(
-      isScrollControlled: true,
-      context: context,
-      builder: (ctx) => NewExpense(onAddExpense: _addExpense),
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (ctx) => NewExpense(onAddExpense: _addExpense),
+      ),
     );
   }
 
   void _addExpense(Expense expense) {
-    expenseBox.add(expense);
+    _repo.add(expense);
   }
 
   void _removeExpense(Expense expense) {
     final deletedKey = expense.key;
     final deletedExpense = expense;
 
-    expense.delete();
+    _repo.delete(expense);
 
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
@@ -97,7 +56,9 @@ class _ExpensesState extends State<Expenses> {
         action: SnackBarAction(
           label: 'Undo',
           onPressed: () {
-            expenseBox.put(deletedKey, deletedExpense);
+            // If the user logged out meanwhile, this screen is gone: do nothing.
+            if (!mounted) return;
+            _repo.restore(deletedKey, deletedExpense);
           },
         ),
       ),
@@ -111,8 +72,8 @@ class _ExpensesState extends State<Expenses> {
 
     if (indexValue == 1) {
       return ValueListenableBuilder(
-        valueListenable: expenseBox.listenable(),
-        builder: (context, Box<Expense> box, _) {
+        valueListenable: _repo.listenable,
+        builder: (context, _, _) {
           return DetailsScreen(
             totalAmount: totalAmount,
             foodAmount: foodAmount,
@@ -125,9 +86,9 @@ class _ExpensesState extends State<Expenses> {
     }
 
     return ValueListenableBuilder(
-      valueListenable: expenseBox.listenable(),
-      builder: (context, Box<Expense> box, _) {
-        final expenses = box.values.toList().reversed.toList();
+      valueListenable: _repo.listenable,
+      builder: (context, _, _) {
+        final expenses = _repo.expenses; // newest first
 
         Widget mainContent;
 
@@ -328,24 +289,7 @@ class _ExpensesState extends State<Expenses> {
             ),
           ],
         ),
-        actions: [
-          Padding(
-            padding: const EdgeInsets.only(right: 16),
-            child: InkWell(
-              onTap: _openAddExpenseOverlay,
-              borderRadius: BorderRadius.circular(16),
-              child: Container(
-                width: 48,
-                height: 48,
-                decoration: BoxDecoration(
-                  color: const Color(0xFF008A1A),
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                child: const Icon(Icons.add, color: Colors.white, size: 28),
-              ),
-            ),
-          ),
-        ],
+        // Plus button.
       ),
       bottomNavigationBar: SafeArea(
         child: Container(

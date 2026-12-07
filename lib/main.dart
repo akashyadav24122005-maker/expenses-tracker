@@ -22,8 +22,6 @@ void main() async {
   Hive.registerAdapter(CategoryAdapter());
   Hive.registerAdapter(ExpenseAdapter());
 
-  await Hive.openBox<Expense>('expensesBox');
-
   runApp(
     MaterialApp(
       darkTheme: ThemeData.dark().copyWith(
