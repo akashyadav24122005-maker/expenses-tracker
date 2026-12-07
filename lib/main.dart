@@ -1,9 +1,9 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
-import 'package:third_projects/pages/dashboard_screen/expenses.dart';
-import 'package:third_projects/models/expense.dart';
-import 'package:firebase_core/firebase_core.dart';
 import 'package:third_projects/firebase_options.dart';
+import 'package:third_projects/models/expense.dart';
+import 'package:third_projects/pages/auth_page/auth_gate.dart';
 
 var kColorScheme = ColorScheme.fromSeed(
   seedColor: const Color.fromARGB(245, 176, 236, 206),
@@ -49,7 +49,7 @@ void main() async {
       themeMode: ThemeMode.system,
       debugShowCheckedModeBanner: false,
 
-      home: Expenses(),
+      home: const AuthGate(),
     ),
   );
 }
